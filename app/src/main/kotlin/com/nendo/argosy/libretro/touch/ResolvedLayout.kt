@@ -43,6 +43,7 @@ object LayoutDefaults {
             placements[GroupId.SHOULDERS] = GroupPlacement(0.5f, 0.12f)
         }
         placements[GroupId.SYSTEM] = GroupPlacement(0.5f, 0.95f)
+        placements[GroupId.FAST_FORWARD] = GroupPlacement(0.72f, 0.12f)
         return ResolvedLayout(placements)
     }
 
@@ -67,6 +68,7 @@ object LayoutDefaults {
             placements[GroupId.SHOULDERS] = GroupPlacement(0.5f, 0.10f)
         }
         placements[GroupId.SYSTEM] = GroupPlacement(0.5f, 0.95f)
+        placements[GroupId.FAST_FORWARD] = GroupPlacement(0.5f, 0.10f)
         return ResolvedLayout(placements)
     }
 }

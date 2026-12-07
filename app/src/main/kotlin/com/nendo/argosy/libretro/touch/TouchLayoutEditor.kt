@@ -138,6 +138,14 @@ fun TouchLayoutEditor(
             val cy = with(density) { (lay.offsetY + lay.heightDp / 2).toPx() }
             centers += WidgetCenter(lay.key, cx, cy)
         }
+        val fastForwardLayout = groupPlacements[GroupId.FAST_FORWARD]?.let { p ->
+            layoutFastForwardSlot(p, areaW, areaH, sizeScale)
+        }
+        fastForwardLayout?.let { lay ->
+            val cx = with(density) { (lay.offsetX + lay.widthDp / 2).toPx() }
+            val cy = with(density) { (lay.offsetY + lay.heightDp / 2).toPx() }
+            centers += WidgetCenter(lay.key, cx, cy)
+        }
 
         if (spec.dpad != DpadStyle.None && spec.dpad != DpadStyle.AnalogOnly) {
             groupPlacements[GroupId.DPAD]?.let { p ->
@@ -273,6 +281,29 @@ fun TouchLayoutEditor(
                 allowScale = true,
                 allowDisable = true,
                 onChange = { buttonOverrides[lay.key] = it }
+            )
+        }
+        val fastForwardPlacement = groupPlacements[GroupId.FAST_FORWARD]
+        if (fastForwardPlacement != null && fastForwardLayout != null) {
+            val cx = with(density) { (fastForwardLayout.offsetX + fastForwardLayout.widthDp / 2).toPx() }
+            val cy = with(density) { (fastForwardLayout.offsetY + fastForwardLayout.heightDp / 2).toPx() }
+            DragWidget(
+                key = fastForwardLayout.key,
+                labelRes = R.string.ingame_touch_editor_fast_forward_widget_label,
+                tint = Color(0xCC1A1A1A),
+                centerXPxInitial = cx,
+                centerYPxInitial = cy,
+                widthDp = fastForwardLayout.widthDp,
+                heightDp = fastForwardLayout.heightDp,
+                areaWPx = areaWPx,
+                areaHPx = areaHPx,
+                snapThresholdPx = snapThresholdPx,
+                siblings = centers,
+                currentScale = fastForwardPlacement.scale,
+                currentDisabled = fastForwardPlacement.disabled,
+                allowScale = true,
+                allowDisable = true,
+                onChange = { groupPlacements[GroupId.FAST_FORWARD] = it }
             )
         }
     }

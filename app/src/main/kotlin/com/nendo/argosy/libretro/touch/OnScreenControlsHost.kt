@@ -34,6 +34,7 @@ fun OnScreenControlsHost(
     repository: TouchLayoutRepository? = null,
     onExitEdit: (() -> Unit)? = null,
     onKey: (Int, Int) -> Unit = { _, _ -> },
+    onFastForward: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     if (!editMode) {
@@ -147,6 +148,7 @@ fun OnScreenControlsHost(
                 sizeScale = settings.touchControlsSizeScale,
                 haptic = settings.touchControlsHaptic,
                 onKey = onKey,
+                onFastForward = onFastForward,
                 modifier = inner
             )
         }

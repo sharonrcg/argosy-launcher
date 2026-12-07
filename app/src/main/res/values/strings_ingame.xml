@@ -1083,6 +1083,10 @@
     <string name="ingame_touch_editor_left_stick_widget_label">L</string>
     <!-- Drag-handle caption on the right analog stick placement widget. -->
     <string name="ingame_touch_editor_right_stick_widget_label">R</string>
+    <!-- Drag-handle caption on the fast-forward button placement widget. -->
+    <string name="ingame_touch_editor_fast_forward_widget_label" translatable="false">▶▶</string>
+    <!-- Caption on the on-screen fast-forward button (libretro/touch/OnScreenControls.kt). -->
+    <string name="ingame_touch_fast_forward_label" translatable="false">▶▶</string>
     <!-- Touch layout editor toolbar buttons. -->
     <string name="ingame_touch_editor_toolbar_save">Save</string>
     <string name="ingame_touch_editor_toolbar_reset">Reset</string>

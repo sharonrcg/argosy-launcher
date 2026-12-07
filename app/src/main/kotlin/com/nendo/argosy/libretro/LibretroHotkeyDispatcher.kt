@@ -113,6 +113,16 @@ class LibretroHotkeyDispatcher(
         }
     }
 
+    fun onTouchFastForward(pressed: Boolean) {
+        if (pressed) {
+            onHotkeyFired()
+            handleFastForwardRequest(true)
+            return
+        }
+        val holdMode = videoSettings.fastForwardMode == FastForwardMode.HOLD
+        if (holdMode && !hotkeyManager.isHotkeyActive(HotkeyAction.FAST_FORWARD)) releaseFastForward()
+    }
+
     fun releaseFastForward() {
         if (isFastForwarding) {
             isFastForwarding = false

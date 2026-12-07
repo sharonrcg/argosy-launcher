@@ -22,6 +22,24 @@ class ResolvedLayoutTest {
     }
 
     @Test
+    fun `defaults include fast forward in both orientations`() {
+        listOf(Configuration.ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_PORTRAIT).forEach { o ->
+            val p = LayoutDefaults.forOrientation(sample, o).get(GroupId.FAST_FORWARD)
+            assertNotNull(p)
+            assertEquals(false, p!!.disabled)
+        }
+    }
+
+    @Test
+    fun `layout saved before fast forward existed gains it from defaults`() {
+        val defaults = LayoutDefaults.forOrientation(sample, Configuration.ORIENTATION_LANDSCAPE)
+        val saved = """{"schemaVersion":2,"groups":[{"group":"DPAD","x":0.2,"y":0.6,"scale":1.0,"disabled":false}],"buttons":[]}"""
+        val parsed = TouchLayoutSerializer.fromJson(saved, default = defaults)
+        assertEquals(defaults.get(GroupId.FAST_FORWARD), parsed.get(GroupId.FAST_FORWARD))
+        assertEquals(0.2f, parsed.get(GroupId.DPAD)!!.anchorX, 0.0001f)
+    }
+
+    @Test
     fun `psx landscape defaults include left analog`() {
         val r = LayoutDefaults.forOrientation(
             TouchLayoutRegistry.forPlatform("psx"),

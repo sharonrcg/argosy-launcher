@@ -1782,7 +1782,8 @@ open class LibretroActivity : ComponentActivity() {
                     editMode = touchEditMode,
                     repository = touchLayoutRepository,
                     onExitEdit = { exitTouchEditMode() },
-                    onKey = { action, kc -> dispatchTouchKey(action, kc) }
+                    onKey = { action, kc -> dispatchTouchKey(action, kc) },
+                    onFastForward = { pressed -> dispatchTouchFastForward(pressed) }
                 )
                 val speedrunState by speedrunTimer.state.collectAsState()
                 val documents by inGameDocuments.available.collectAsState()
@@ -3782,6 +3783,11 @@ open class LibretroActivity : ComponentActivity() {
         if (!::hotkeyDispatcher.isInitialized) return false
         val controllerId = event.device?.let { controllerIdOf(it) }
         return hotkeyDispatcher.isMenuToggleKey(event.keyCode, controllerId)
+    }
+
+    private fun dispatchTouchFastForward(pressed: Boolean) {
+        if (pressed && isAnyMenuOpen) return
+        hotkeyDispatcher.onTouchFastForward(pressed)
     }
 
     fun dispatchTouchKey(action: Int, keyCode: Int) {

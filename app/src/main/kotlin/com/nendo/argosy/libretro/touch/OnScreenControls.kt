@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import com.nendo.argosy.R
 import com.swordfish.libretrodroid.GLRetroView
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -63,6 +64,7 @@ fun OnScreenControls(
     sizeScale: Float,
     haptic: Boolean,
     onKey: (Int, Int) -> Unit = { _, _ -> },
+    onFastForward: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -150,6 +152,17 @@ fun OnScreenControls(
                 sizeScale = sizeScale,
                 fireHaptic = fireHaptic,
                 onKey = onKey
+            )
+        }
+
+        resolved.get(GroupId.FAST_FORWARD)?.takeIf { !it.disabled }?.let { placement ->
+            FastForwardButton(
+                placement = placement,
+                areaW = areaW,
+                areaH = areaH,
+                sizeScale = sizeScale,
+                fireHaptic = fireHaptic,
+                onFastForward = onFastForward
             )
         }
     }
@@ -440,6 +453,33 @@ private fun SystemBar(
         )
     }
     ClusterDispatcher(buttons)
+}
+
+@Composable
+private fun FastForwardButton(
+    placement: GroupPlacement,
+    areaW: Dp,
+    areaH: Dp,
+    sizeScale: Float,
+    fireHaptic: () -> Unit,
+    onFastForward: (Boolean) -> Unit
+) {
+    val lay = layoutFastForwardSlot(placement, areaW, areaH, sizeScale)
+    ClusterDispatcher(
+        listOf(
+            ClusterButton(
+                key = lay.key,
+                labelRes = R.string.ingame_touch_fast_forward_label,
+                tint = null,
+                offsetX = lay.offsetX,
+                offsetY = lay.offsetY,
+                widthDp = lay.widthDp,
+                heightDp = lay.heightDp,
+                onPress = { fireHaptic(); onFastForward(true) },
+                onRelease = { onFastForward(false) }
+            )
+        )
+    )
 }
 
 private data class ClusterButton(
@@ -784,6 +824,23 @@ internal fun layoutSystemSlots(
         }
     }
 }
+
+internal fun layoutFastForwardSlot(
+    placement: GroupPlacement,
+    areaW: Dp,
+    areaH: Dp,
+    sizeScale: Float
+): SlotLayout {
+    val size = 48.dp * sizeScale * placement.scale
+    val edge = 8.dp
+    val ox = (areaW * placement.anchorX - size / 2)
+        .coerceIn(edge, (areaW - size - edge).coerceAtLeast(edge))
+    val oy = (areaH * placement.anchorY - size / 2)
+        .coerceIn(edge, (areaH - size - edge).coerceAtLeast(edge))
+    return SlotLayout(FAST_FORWARD_KEY, ox, oy, size, size)
+}
+
+internal const val FAST_FORWARD_KEY = "FAST_FORWARD"
 
 private fun findVibrator(context: Context): Vibrator? {
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
