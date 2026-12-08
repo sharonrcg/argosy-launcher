@@ -29,7 +29,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
@@ -46,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import com.nendo.argosy.R
+import com.nendo.argosy.ui.theme.Dimens
 import com.swordfish.libretrodroid.GLRetroView
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -236,9 +239,10 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawDpad(
     val center = Offset(size.width / 2f, size.height / 2f)
     val arm = size.width * 0.35f
     val armLen = arm * 1.4f
-    val face = Color(0xFFE6E6E6)
-    val border = Color(0xFF1A1A1A)
-    val pressTint = Color(0xFF7AA8FF)
+    val face = Brush.verticalGradient(listOf(TouchChipPalette.dpadFaceTop, TouchChipPalette.dpadFaceBottom))
+    val edge = TouchChipPalette.edge
+    val edgeDepth = Dimens.borderMedium.toPx()
+    val pressTint = TouchChipPalette.dpadPressed
     val corner = androidx.compose.ui.geometry.CornerRadius(arm * 0.20f, arm * 0.20f)
 
     val horizTopLeft = Offset(center.x - armLen, center.y - arm / 2f)
@@ -246,22 +250,10 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawDpad(
     val vertTopLeft = Offset(center.x - arm / 2f, center.y - armLen)
     val vertSize = Size(arm, armLen * 2f)
 
-    drawRoundRect(color = border, topLeft = horizTopLeft, size = horizSize, cornerRadius = corner)
-    drawRoundRect(color = border, topLeft = vertTopLeft, size = vertSize, cornerRadius = corner)
-
-    val innerInset = 3f
-    drawRoundRect(
-        color = face,
-        topLeft = Offset(horizTopLeft.x + innerInset, horizTopLeft.y + innerInset),
-        size = Size(horizSize.width - innerInset * 2, horizSize.height - innerInset * 2),
-        cornerRadius = corner
-    )
-    drawRoundRect(
-        color = face,
-        topLeft = Offset(vertTopLeft.x + innerInset, vertTopLeft.y + innerInset),
-        size = Size(vertSize.width - innerInset * 2, vertSize.height - innerInset * 2),
-        cornerRadius = corner
-    )
+    drawRoundRect(color = edge, topLeft = horizTopLeft + Offset(0f, edgeDepth), size = horizSize, cornerRadius = corner)
+    drawRoundRect(color = edge, topLeft = vertTopLeft + Offset(0f, edgeDepth), size = vertSize, cornerRadius = corner)
+    drawRoundRect(brush = face, topLeft = horizTopLeft, size = horizSize, cornerRadius = corner)
+    drawRoundRect(brush = face, topLeft = vertTopLeft, size = vertSize, cornerRadius = corner)
 
     if (pressedDx != 0 || pressedDy != 0) {
         val hCorner = androidx.compose.ui.geometry.CornerRadius(arm * 0.15f, arm * 0.15f)
@@ -299,7 +291,19 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawDpad(
     }
 
     val centerDotR = arm * 0.18f
-    drawCircle(color = border, radius = centerDotR, center = center)
+    drawCircle(color = TouchChipPalette.dpadDimple, radius = centerDotR, center = center)
+}
+
+private object TouchChipPalette {
+    val faceTop = Color(0xFFFAF9FC)
+    val faceBottom = Color(0xFFDEDCE4)
+    val edge = Color(0xFF8F8D99)
+    val label = Color(0xFF3A3845)
+    val highlight = Color(0xE6FFFFFF)
+    val dpadFaceTop = Color(0xFFF2F1F5)
+    val dpadFaceBottom = Color(0xFFDAD8E0)
+    val dpadPressed = Color(0xFFC4C2CC)
+    val dpadDimple = Color(0xFFC4C2CC)
 }
 
 @Composable
@@ -594,9 +598,9 @@ private fun ButtonChipVisual(
     pressed: Boolean
 ) {
     val density = LocalDensity.current
-    val bg = tint ?: Color(0xCC1A1A1A)
-    val pressedBg = (tint ?: Color(0xFF3A6FC8)).copy(alpha = 0.95f)
-    val border = Color(0xFFE6E6E6)
+    val faceBrush = if (tint != null) SolidColor(tint) else Brush.verticalGradient(listOf(TouchChipPalette.faceTop, TouchChipPalette.faceBottom))
+    val pressedFace = tint ?: TouchChipPalette.faceBottom
+    val labelColor = if (tint != null) Color.White else TouchChipPalette.label
     val label = stringResource(labelRes)
     val measurer = rememberTextMeasurer()
     val drawWPx = with(density) { widthDp.toPx() }
@@ -610,27 +614,43 @@ private fun ButtonChipVisual(
             ) }
             .size(width = widthDp, height = sizeDp)
             .drawBehind {
-                val center = Offset(drawWPx / 2f, drawHPx / 2f)
-                val fillColor = if (pressed) pressedBg else bg
+                val edgeDepth = Dimens.borderMedium.toPx()
+                val faceH = drawHPx - edgeDepth
+                val faceTop = if (pressed) edgeDepth else 0f
+                val center = Offset(drawWPx / 2f, faceTop + faceH / 2f)
+                val highlightStroke = androidx.compose.ui.graphics.drawscope.Stroke(width = Dimens.borderThin.toPx())
                 if (isPill) {
-                    val corner = androidx.compose.ui.geometry.CornerRadius(drawHPx / 2f, drawHPx / 2f)
-                    drawRoundRect(color = fillColor, size = Size(drawWPx, drawHPx), cornerRadius = corner)
-                    drawRoundRect(
-                        color = border,
-                        topLeft = Offset(1.5f, 1.5f),
-                        size = Size(drawWPx - 3f, drawHPx - 3f),
-                        cornerRadius = corner,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3f)
-                    )
+                    val corner = androidx.compose.ui.geometry.CornerRadius(faceH / 2f, faceH / 2f)
+                    val faceSize = Size(drawWPx, faceH)
+                    if (pressed) {
+                        drawRoundRect(color = pressedFace, topLeft = Offset(0f, faceTop), size = faceSize, cornerRadius = corner)
+                    } else {
+                        drawRoundRect(color = TouchChipPalette.edge, topLeft = Offset(0f, edgeDepth), size = faceSize, cornerRadius = corner)
+                        drawRoundRect(brush = faceBrush, topLeft = Offset(0f, faceTop), size = faceSize, cornerRadius = corner)
+                        drawRoundRect(
+                            color = TouchChipPalette.highlight,
+                            topLeft = Offset(highlightStroke.width / 2f, highlightStroke.width / 2f),
+                            size = Size(drawWPx - highlightStroke.width, faceH - highlightStroke.width),
+                            cornerRadius = corner,
+                            style = highlightStroke,
+                            alpha = 0.6f
+                        )
+                    }
                 } else {
-                    val r = kotlin.math.min(drawWPx, drawHPx) / 2f
-                    drawCircle(color = fillColor, radius = r, center = center)
-                    drawCircle(
-                        color = border,
-                        radius = r - 1.5f,
-                        center = center,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3f)
-                    )
+                    val r = kotlin.math.min(drawWPx, faceH) / 2f
+                    if (pressed) {
+                        drawCircle(color = pressedFace, radius = r, center = center)
+                    } else {
+                        drawCircle(color = TouchChipPalette.edge, radius = r, center = center + Offset(0f, edgeDepth))
+                        drawCircle(brush = faceBrush, radius = r, center = center)
+                        drawCircle(
+                            color = TouchChipPalette.highlight,
+                            radius = r - highlightStroke.width / 2f,
+                            center = center,
+                            style = highlightStroke,
+                            alpha = 0.6f
+                        )
+                    }
                 }
                 val maxTextW = drawWPx - 12f
                 val maxTextH = drawHPx - 8f
@@ -639,7 +659,7 @@ private fun ButtonChipVisual(
                 var layout = measurer.measure(
                     text = label,
                     style = TextStyle(
-                        color = border,
+                        color = labelColor,
                         fontSize = fontSp.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -650,7 +670,7 @@ private fun ButtonChipVisual(
                     layout = measurer.measure(
                         text = label,
                         style = TextStyle(
-                            color = border,
+                            color = labelColor,
                             fontSize = fontSp.sp,
                             fontWeight = FontWeight.Bold
                         )
