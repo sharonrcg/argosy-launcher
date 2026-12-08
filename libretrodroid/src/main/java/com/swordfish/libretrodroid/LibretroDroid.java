@@ -153,6 +153,8 @@ public class LibretroDroid {
     public static native void clearBackgroundFrame();
     public static native void setBackgroundFrameBehind(boolean behind);
 
+    public static native void setBackgroundColor(int argb);
+
     public static native void setViewport(float x, float y, float width, float height);
     public static native void setTextureCrop(float left, float top, float right, float bottom);
     public static native void setSecondaryOutput(android.view.Surface surface);

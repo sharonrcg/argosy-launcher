@@ -2910,6 +2910,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">%1$s का विकल्प, इसे इस्तेमाल करने वाले हर प्लेटफ़ॉर्म पर लागू</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">इस प्लेटफ़ॉर्म पर %1$s का रेंडरर</string>
     <string name="settings_builtin_gpu_driver_title">GPU ड्राइवर</string>
+    <string name="settings_builtin_background_color_title">पृष्ठभूमि रंग</string>
+    <string name="settings_builtin_background_color_reset">पृष्ठभूमि रंग रीसेट करें</string>
     <string name="settings_builtin_gpu_driver_subtitle">बिल्ट-इन कोर के लिए Vulkan ड्राइवर</string>
     <string name="settings_builtin_gpu_driver_global_hint">ग्लोबल: %1$s</string>
     <string name="settings_builtin_gpu_driver_system">सिस्टम ड्राइवर</string>

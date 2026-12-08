@@ -662,6 +662,9 @@ open class LibretroActivity : ComponentActivity() {
         lifecycleScope.launch {
             preferencesRepository.getBuiltinEmulatorSettings().collect {
                 touchSettingsState = it
+                if (::retroView.isInitialized && retroView.backgroundColor != it.backgroundColor) {
+                    retroView.backgroundColor = it.backgroundColor
+                }
                 gyroAim.configure(it.gyroAimInvertX, it.gyroAimInvertY, it.gyroAimSensitivity)
                 if (it.touchControlsLockOrientation != lastLockOrientation) {
                     lastLockOrientation = it.touchControlsLockOrientation
@@ -1251,6 +1254,7 @@ open class LibretroActivity : ComponentActivity() {
             }
         )
         retroView.illuminance = SunLevel.lux(sunLevel)
+        retroView.backgroundColor = touchSettingsState.backgroundColor
         lifecycle.addObserver(retroView)
     }
 

@@ -2919,6 +2919,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">Option von %1$s, gilt für jede Plattform damit</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">Renderer von %1$s auf dieser Plattform</string>
     <string name="settings_builtin_gpu_driver_title">GPU-Treiber</string>
+    <string name="settings_builtin_background_color_title">Hintergrundfarbe</string>
+    <string name="settings_builtin_background_color_reset">Hintergrundfarbe zurücksetzen</string>
     <string name="settings_builtin_gpu_driver_subtitle">Vulkan-Treiber für integrierte Kerne</string>
     <string name="settings_builtin_gpu_driver_global_hint">Global: %1$s</string>
     <string name="settings_builtin_gpu_driver_system">Systemtreiber</string>

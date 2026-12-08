@@ -689,6 +689,13 @@ internal fun routeCycleBuiltinOverscanCrop(vm: SettingsViewModel, direction: Int
     routeSetBuiltinOverscanCrop(vm, options[nextIndex])
 }
 
+internal fun routeSetBuiltinBackgroundColor(vm: SettingsViewModel, argb: Int) {
+    vm._uiState.update { it.copy(builtinVideo = it.builtinVideo.copy(backgroundColor = argb)) }
+    vm.viewModelScope.launch {
+        vm.libretroSettingsRepo.setBuiltinBackgroundColor(argb)
+    }
+}
+
 private fun routeSetBuiltinFastForwardSpeed(vm: SettingsViewModel, speed: Int) {
     vm._uiState.update { it.copy(builtinVideo = it.builtinVideo.copy(fastForwardSpeed = FastForwardSpeeds.tokenFor(speed))) }
     vm.viewModelScope.launch {

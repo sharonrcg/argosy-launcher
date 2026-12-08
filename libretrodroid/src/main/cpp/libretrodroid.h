@@ -219,6 +219,7 @@ public:
     void setBackgroundFrame(const uint8_t* data, int width, int height);
     void clearBackgroundFrame();
     void setBackgroundFrameBehind(bool behind);
+    void setBackgroundColor(uint32_t argb);
 
     void resetGlobalVariables();
 
@@ -277,6 +278,7 @@ private:
     bool immersiveModeEnabled = false;
     bool vulkanContextReset = false;
     bool backgroundFrameBehind = false;
+    uint32_t backgroundColor = 0xFF000000;
     ImmersiveMode::Config immersiveModeConfig {};
 
     float defaultAspectRatio = 1.0;

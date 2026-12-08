@@ -227,7 +227,7 @@ void Video::renderFrame(bool force) {
     glDisable(GL_STENCIL_TEST);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glClearColor(0.0F, 0.0F, 0.0F, 1.0F);
+    glClearColor(clearRed, clearGreen, clearBlue, 1.0F);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // For HW cores, use the shared hwRenderTexture; for SW cores, use renderer texture
@@ -633,6 +633,12 @@ void Video::clearBackgroundFrame() {
 
 void Video::setBackgroundFrameBehind(bool behind) {
     backgroundFrameBehind = behind;
+}
+
+void Video::setClearColor(uint32_t argb) {
+    clearRed = ((argb >> 16) & 0xFF) / 255.0F;
+    clearGreen = ((argb >> 8) & 0xFF) / 255.0F;
+    clearBlue = (argb & 0xFF) / 255.0F;
 }
 
 void Video::renderBlackFrame() {

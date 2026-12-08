@@ -991,6 +991,7 @@ class SettingsViewModel @Inject constructor(
     fun cycleBuiltinAspectRatio(direction: Int) = routeCycleBuiltinAspectRatio(this, direction)
     fun cycleBuiltinPortraitPosition(direction: Int) = routeCycleBuiltinPortraitPosition(this, direction)
     fun cycleBuiltinFastForwardSpeed(direction: Int) = routeCycleBuiltinFastForwardSpeed(this, direction)
+    fun setBuiltinBackgroundColor(argb: Int) = routeSetBuiltinBackgroundColor(this, argb)
     fun cycleBuiltinAudioVolume(direction: Int) = routeCycleBuiltinAudioVolume(this, direction)
     fun cycleBuiltinAudioLatency(direction: Int) = routeCycleBuiltinAudioLatency(this, direction)
     fun cycleBuiltinRotation(direction: Int) = routeCycleBuiltinRotation(this, direction)

@@ -829,6 +829,7 @@ data class BuiltinVideoState(
     val displayRefreshRate: Float = 60f,
     val fastForwardEnabled: Boolean = true,
     val fastForwardSpeed: String = "4x",
+    val backgroundColor: Int = com.nendo.argosy.data.preferences.BuiltinEmulatorSettings.DEFAULT_BACKGROUND_COLOR,
     val rotation: String = "Auto",
     val overscanCrop: String = "Off",
     val framesEnabled: Boolean = false,

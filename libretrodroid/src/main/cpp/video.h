@@ -104,6 +104,7 @@ public:
     void setBackgroundFrame(const uint8_t* data, int width, int height);
     void clearBackgroundFrame();
     void setBackgroundFrameBehind(bool behind);
+    void setClearColor(uint32_t argb);
 
     /**
      * Draws the current frame. Pass force = true when the caller has no new core frame to show
@@ -177,6 +178,9 @@ private:
 
     bool immersiveModeEnabled = false;
     bool backgroundFrameBehind = false;
+    float clearRed = 0.0F;
+    float clearGreen = 0.0F;
+    float clearBlue = 0.0F;
     ImmersiveMode immersiveMode;
     BackgroundFrame backgroundFrame;
     std::array<float, 9> shaderSensorState {};

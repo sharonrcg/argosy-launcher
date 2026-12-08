@@ -11,7 +11,9 @@ import com.nendo.argosy.ui.common.VulkanDriverOption
 import com.nendo.argosy.ui.common.gpuDriverBlock
 import com.nendo.argosy.ui.common.gpuDriverPickerEntries
 import com.nendo.argosy.ui.common.label
+import com.nendo.argosy.data.preferences.BuiltinEmulatorSettings
 import com.nendo.argosy.ui.components.CyclePreference
+import com.nendo.argosy.ui.components.HsvColorPreference
 import com.nendo.argosy.ui.components.InfoPreference
 import com.nendo.argosy.ui.screens.settings.BuiltinVideoState
 import com.nendo.argosy.ui.screens.settings.GPU_DRIVER_PICKER_KEY
@@ -22,13 +24,14 @@ import com.nendo.argosy.ui.screens.settings.currentGpuDriverToken
 import com.nendo.argosy.ui.screens.settings.platformGpuDriverOverride
 import com.nendo.argosy.ui.screens.settings.selectableGpuDriverTokens
 
-enum class BuiltinGraphicsRow { BACKEND, GPU_DRIVER }
+enum class BuiltinGraphicsRow { BACKEND, GPU_DRIVER, BACKGROUND_COLOR }
 
 @get:StringRes
 val BuiltinGraphicsRow.titleRes: Int
     get() = when (this) {
         BuiltinGraphicsRow.BACKEND -> R.string.settings_builtin_graphics_backend_title
         BuiltinGraphicsRow.GPU_DRIVER -> R.string.settings_builtin_gpu_driver_title
+        BuiltinGraphicsRow.BACKGROUND_COLOR -> R.string.settings_builtin_background_color_title
     }
 
 private val BuiltinVideoState.graphicsLoaded: Boolean
@@ -39,6 +42,7 @@ fun builtinGraphicsRows(state: BuiltinVideoState): List<BuiltinGraphicsRow> = bu
         add(BuiltinGraphicsRow.BACKEND)
     }
     add(BuiltinGraphicsRow.GPU_DRIVER)
+    if (state.isGlobalContext) add(BuiltinGraphicsRow.BACKGROUND_COLOR)
 }
 
 fun builtinGraphicsRowAtFocusIndex(index: Int, state: BuiltinVideoState): BuiltinGraphicsRow? =
@@ -64,6 +68,7 @@ fun builtinGpuDriverBlock(state: BuiltinVideoState): GpuDriverBlock? {
 fun builtinGraphicsRowHasOverride(row: BuiltinGraphicsRow, uiState: SettingsUiState): Boolean = when (row) {
     BuiltinGraphicsRow.BACKEND -> uiState.builtinVideo.graphics.backend?.isOverridden == true
     BuiltinGraphicsRow.GPU_DRIVER -> platformGpuDriverOverride(uiState) != null
+    BuiltinGraphicsRow.BACKGROUND_COLOR -> false
 }
 
 @Composable
@@ -76,7 +81,21 @@ fun BuiltinGraphicsRowItem(
     when (row) {
         BuiltinGraphicsRow.BACKEND -> BackendRow(uiState, viewModel, isFocused)
         BuiltinGraphicsRow.GPU_DRIVER -> GpuDriverRow(uiState, viewModel, isFocused)
+        BuiltinGraphicsRow.BACKGROUND_COLOR -> BackgroundColorRow(uiState, viewModel, isFocused)
     }
+}
+
+@Composable
+private fun BackgroundColorRow(uiState: SettingsUiState, viewModel: SettingsViewModel, isFocused: Boolean) {
+    val color = uiState.builtinVideo.backgroundColor
+    HsvColorPreference(
+        title = stringResource(BuiltinGraphicsRow.BACKGROUND_COLOR.titleRes),
+        color = color,
+        isDefault = color == BuiltinEmulatorSettings.DEFAULT_BACKGROUND_COLOR,
+        isFocused = isFocused,
+        onColorChange = { viewModel.setBuiltinBackgroundColor(it) },
+        onReset = { viewModel.setBuiltinBackgroundColor(BuiltinEmulatorSettings.DEFAULT_BACKGROUND_COLOR) }
+    )
 }
 
 @Composable

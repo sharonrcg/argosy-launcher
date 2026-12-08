@@ -3065,6 +3065,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">Параметр %1$s, общий для всех платформ с этим ядром</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">Рендерер %1$s на этой платформе</string>
     <string name="settings_builtin_gpu_driver_title">Драйвер GPU</string>
+    <string name="settings_builtin_background_color_title">Цвет фона</string>
+    <string name="settings_builtin_background_color_reset">Сбросить цвет фона</string>
     <string name="settings_builtin_gpu_driver_subtitle">Драйвер Vulkan для встроенных ядер</string>
     <string name="settings_builtin_gpu_driver_global_hint">Общее: %1$s</string>
     <string name="settings_builtin_gpu_driver_system">Системный драйвер</string>

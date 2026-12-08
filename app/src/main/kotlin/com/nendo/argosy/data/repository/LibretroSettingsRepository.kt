@@ -101,6 +101,9 @@ class LibretroSettingsRepository @Inject constructor(
     suspend fun setBuiltinFastForwardSpeed(speed: Int) =
         builtinPrefs.setBuiltinFastForwardSpeed(speed)
 
+    suspend fun setBuiltinBackgroundColor(argb: Int) =
+        builtinPrefs.setBuiltinBackgroundColor(argb)
+
     suspend fun setBuiltinAudioVolume(volume: Int) =
         builtinPrefs.setBuiltinAudioVolume(volume)
 

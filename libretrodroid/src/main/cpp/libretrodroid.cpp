@@ -401,6 +401,7 @@ void LibretroDroid::onSurfaceCreated() {
     if (backgroundFrameBehind) {
         video->setBackgroundFrameBehind(backgroundFrameBehind);
     }
+    video->setClearColor(backgroundColor);
 
     if (vulkan) {
         attachVulkanFrame(system_av_info.geometry.base_width, system_av_info.geometry.base_height);
@@ -1187,6 +1188,13 @@ void LibretroDroid::setBackgroundFrameBehind(bool behind) {
     backgroundFrameBehind = behind;
     if (video) {
         video->setBackgroundFrameBehind(behind);
+    }
+}
+
+void LibretroDroid::setBackgroundColor(uint32_t argb) {
+    backgroundColor = argb;
+    if (video) {
+        video->setClearColor(argb);
     }
 }
 

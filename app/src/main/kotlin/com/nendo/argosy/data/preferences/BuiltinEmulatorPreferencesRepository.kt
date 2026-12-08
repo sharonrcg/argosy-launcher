@@ -48,6 +48,7 @@ class BuiltinEmulatorPreferencesRepository @Inject constructor(
         val BUILTIN_FAST_FORWARD_ENABLED = booleanPreferencesKey("builtin_fast_forward_enabled")
         val BUILTIN_FAST_FORWARD_SPEED = intPreferencesKey("builtin_fast_forward_speed")
         val BUILTIN_FAST_FORWARD_MODE = stringPreferencesKey("builtin_fast_forward_mode")
+        val BUILTIN_BACKGROUND_COLOR = intPreferencesKey("builtin_background_color")
         val BUILTIN_SELECT_AS_BACK = stringPreferencesKey("builtin_select_as_back")
         val BUILTIN_DUAL_SCREEN_MATCH_SIZE = booleanPreferencesKey("builtin_dual_screen_match_size")
         val BUILTIN_FAST_FORWARD_PRESERVE_PITCH = booleanPreferencesKey("builtin_fast_forward_preserve_pitch")
@@ -129,6 +130,7 @@ class BuiltinEmulatorPreferencesRepository @Inject constructor(
             fastForwardEnabled = prefs[Keys.BUILTIN_FAST_FORWARD_ENABLED] ?: true,
             fastForwardSpeed = prefs[Keys.BUILTIN_FAST_FORWARD_SPEED] ?: 4,
             fastForwardMode = FastForwardMode.fromString(prefs[Keys.BUILTIN_FAST_FORWARD_MODE]),
+            backgroundColor = prefs[Keys.BUILTIN_BACKGROUND_COLOR] ?: BuiltinEmulatorSettings.DEFAULT_BACKGROUND_COLOR,
             selectAsBack = SelectAsBackMode.fromString(prefs[Keys.BUILTIN_SELECT_AS_BACK]),
             dualScreenMatchSize = prefs[Keys.BUILTIN_DUAL_SCREEN_MATCH_SIZE] ?: false,
             fastForwardPreservePitch = prefs[Keys.BUILTIN_FAST_FORWARD_PRESERVE_PITCH] ?: false,
@@ -301,6 +303,10 @@ class BuiltinEmulatorPreferencesRepository @Inject constructor(
 
     suspend fun setBuiltinFastForwardEnabled(enabled: Boolean) {
         dataStore.edit { it[Keys.BUILTIN_FAST_FORWARD_ENABLED] = enabled }
+    }
+
+    suspend fun setBuiltinBackgroundColor(argb: Int) {
+        dataStore.edit { it[Keys.BUILTIN_BACKGROUND_COLOR] = argb or BuiltinEmulatorSettings.OPAQUE_ALPHA }
     }
 
     suspend fun setBuiltinFastForwardSpeed(speed: Int) {

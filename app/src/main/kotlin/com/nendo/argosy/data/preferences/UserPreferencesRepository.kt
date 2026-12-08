@@ -679,6 +679,7 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setBuiltinCoreForPlatform(platformSlug: String, coreId: String) = builtinPrefs.setBuiltinCoreForPlatform(platformSlug, coreId)
     suspend fun setBuiltinFastForwardEnabled(enabled: Boolean) = builtinPrefs.setBuiltinFastForwardEnabled(enabled)
     suspend fun setBuiltinFastForwardSpeed(speed: Int) = builtinPrefs.setBuiltinFastForwardSpeed(speed)
+    suspend fun setBuiltinBackgroundColor(argb: Int) = builtinPrefs.setBuiltinBackgroundColor(argb)
     suspend fun setBuiltinFastForwardMode(mode: com.nendo.argosy.data.local.entity.FastForwardMode) = builtinPrefs.setBuiltinFastForwardMode(mode)
     suspend fun setBuiltinSelectAsBack(mode: com.nendo.argosy.data.local.entity.SelectAsBackMode) = builtinPrefs.setBuiltinSelectAsBack(mode)
     suspend fun setBuiltinDualScreenMatchSize(enabled: Boolean) = builtinPrefs.setBuiltinDualScreenMatchSize(enabled)
@@ -809,6 +810,7 @@ data class BuiltinEmulatorSettings(
     val dpadAsAnalog: Boolean = false,
     val fastForwardEnabled: Boolean = true,
     val fastForwardSpeed: Int = 4,
+    val backgroundColor: Int = DEFAULT_BACKGROUND_COLOR,
     val fastForwardMode: com.nendo.argosy.data.local.entity.FastForwardMode = com.nendo.argosy.data.local.entity.FastForwardMode.HOLD,
     val selectAsBack: com.nendo.argosy.data.local.entity.SelectAsBackMode = com.nendo.argosy.data.local.entity.SelectAsBackMode.AUTO,
     val dualScreenMatchSize: Boolean = false,
@@ -910,6 +912,11 @@ data class BuiltinEmulatorSettings(
             0 -> "Off"
             else -> "${overscanCrop}px"
         }
+
+    companion object {
+        val OPAQUE_ALPHA: Int = 0xFF000000.toInt()
+        val DEFAULT_BACKGROUND_COLOR: Int = OPAQUE_ALPHA
+    }
 }
 
 data class UserPreferences(

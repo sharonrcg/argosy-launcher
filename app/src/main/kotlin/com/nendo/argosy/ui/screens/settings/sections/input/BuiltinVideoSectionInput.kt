@@ -71,6 +71,7 @@ internal class BuiltinVideoSectionInput(
             } else {
                 InputResult.handled(SoundType.SILENT)
             }
+            BuiltinGraphicsRow.BACKGROUND_COLOR -> InputResult.handled(SoundType.SILENT)
         }
 
     private fun cycleGraphics(row: BuiltinGraphicsRow, videoState: BuiltinVideoState, direction: Int): InputResult =
@@ -85,6 +86,7 @@ internal class BuiltinVideoSectionInput(
             } else {
                 InputResult.handled(SoundType.BOUNDARY)
             }
+            BuiltinGraphicsRow.BACKGROUND_COLOR -> InputResult.handled(SoundType.SILENT)
         }
 
     private fun resetGraphics(row: BuiltinGraphicsRow, state: SettingsUiState): InputResult {
@@ -92,6 +94,7 @@ internal class BuiltinVideoSectionInput(
         when (row) {
             BuiltinGraphicsRow.BACKEND -> viewModel.resetGraphicsBackend()
             BuiltinGraphicsRow.GPU_DRIVER -> viewModel.resetGpuDriver()
+            BuiltinGraphicsRow.BACKGROUND_COLOR -> Unit
         }
         return InputResult.HANDLED
     }

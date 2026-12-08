@@ -2999,6 +2999,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">Opción de %1$s, compartida por todas las plataformas que lo usan</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">Renderizado que usa %1$s en esta plataforma</string>
     <string name="settings_builtin_gpu_driver_title">Controlador de GPU</string>
+    <string name="settings_builtin_background_color_title">Color de fondo</string>
+    <string name="settings_builtin_background_color_reset">Restablecer color de fondo</string>
     <string name="settings_builtin_gpu_driver_subtitle">Controlador Vulkan para los núcleos integrados</string>
     <string name="settings_builtin_gpu_driver_global_hint">Global: %1$s</string>
     <string name="settings_builtin_gpu_driver_system">Controlador del sistema</string>

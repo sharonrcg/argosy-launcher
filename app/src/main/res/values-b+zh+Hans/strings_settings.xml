@@ -2833,6 +2833,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">%1$s 的选项，所有使用它的平台共用</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">%1$s 在此平台上的渲染器</string>
     <string name="settings_builtin_gpu_driver_title">GPU 驱动</string>
+    <string name="settings_builtin_background_color_title">背景颜色</string>
+    <string name="settings_builtin_background_color_reset">重置背景颜色</string>
     <string name="settings_builtin_gpu_driver_subtitle">内置核心使用的 Vulkan 驱动</string>
     <string name="settings_builtin_gpu_driver_global_hint">全局：%1$s</string>
     <string name="settings_builtin_gpu_driver_system">系统驱动</string>

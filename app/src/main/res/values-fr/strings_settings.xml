@@ -2987,6 +2987,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">Option de %1$s, commune à toutes les plateformes qui l\'utilisent</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">Rendu utilisé par %1$s sur cette plateforme</string>
     <string name="settings_builtin_gpu_driver_title">Pilote GPU</string>
+    <string name="settings_builtin_background_color_title">Couleur de fond</string>
+    <string name="settings_builtin_background_color_reset">Réinitialiser la couleur de fond</string>
     <string name="settings_builtin_gpu_driver_subtitle">Pilote Vulkan des cœurs intégrés</string>
     <string name="settings_builtin_gpu_driver_global_hint">Global : %1$s</string>
     <string name="settings_builtin_gpu_driver_system">Pilote système</string>

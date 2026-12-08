@@ -188,6 +188,10 @@ class GLRetroView(
         }
     }
 
+    var backgroundColor: Int by Delegates.observable(0xFF000000.toInt()) { _, _, value ->
+        queueEvent { LibretroDroid.setBackgroundColor(value) }
+    }
+
     var viewport: RectF by Delegates.observable(RectF(0f, 0f, 1f, 1f)) { _, _, value ->
         runOnGLThread {
             LibretroDroid.setViewport(value.left, value.top, value.width(), value.height())

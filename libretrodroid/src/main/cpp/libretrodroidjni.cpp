@@ -952,6 +952,14 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setBackgro
     LibretroDroid::getInstance().setBackgroundFrameBehind(behind);
 }
 
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setBackgroundColor(
+    JNIEnv* env,
+    jclass obj,
+    jint argb
+) {
+    LibretroDroid::getInstance().setBackgroundColor(static_cast<uint32_t>(argb));
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewport(
     JNIEnv* env,
     jclass obj,

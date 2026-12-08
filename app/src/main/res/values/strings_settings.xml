@@ -5630,6 +5630,10 @@
     <string name="settings_builtin_graphics_api_vulkan" translatable="false">Vulkan</string>
     <!-- Row title. Noun phrase: the Vulkan graphics driver the built-in cores load. -->
     <string name="settings_builtin_gpu_driver_title">GPU Driver</string>
+    <!-- Row title. Noun phrase: the colour filling the screen around the game in the built-in emulator. -->
+    <string name="settings_builtin_background_color_title">Background Color</string>
+    <!-- Accessibility label for the button that returns the background colour to black. -->
+    <string name="settings_builtin_background_color_reset">Reset background color</string>
     <!-- Second line of the GPU Driver row in the global context. -->
     <string name="settings_builtin_gpu_driver_subtitle">Vulkan driver for built-in cores</string>
     <!-- Second line of the GPU Driver row when this platform overrides it. %1$s is the global

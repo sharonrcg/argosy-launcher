@@ -4094,6 +4094,8 @@
     <string name="settings_builtin_graphics_backend_core_subtitle">Opção %1$s, compartilhada por todas as plataformas que a utilizam</string>
     <string name="settings_builtin_graphics_backend_platform_subtitle">Renderizador %1$s usado nesta plataforma</string>
     <string name="settings_builtin_gpu_driver_title">Driver de GPU</string>
+    <string name="settings_builtin_background_color_title">Cor de fundo</string>
+    <string name="settings_builtin_background_color_reset">Redefinir cor de fundo</string>
     <string name="settings_builtin_gpu_driver_subtitle">Driver Vulkan para cores embutidas</string>
     <string name="settings_builtin_gpu_driver_global_hint">Global: %1$s</string>
     <string name="settings_builtin_gpu_driver_system">Driver do Sistema</string>

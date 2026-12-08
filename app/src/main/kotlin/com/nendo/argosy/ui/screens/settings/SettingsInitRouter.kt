@@ -997,6 +997,7 @@ internal fun routeLoadSettings(vm: SettingsViewModel) {
                     displayRefreshRate = refreshRate,
                     fastForwardEnabled = refreshSettings.fastForwardEnabled,
                     fastForwardSpeed = refreshSettings.fastForwardSpeedDisplay,
+                    backgroundColor = refreshSettings.backgroundColor,
                     rotation = refreshSettings.rotationDisplay,
                     overscanCrop = refreshSettings.overscanCropDisplay,
                     lowLatencyAudio = refreshSettings.lowLatencyAudio,
