@@ -662,9 +662,7 @@ open class LibretroActivity : ComponentActivity() {
         lifecycleScope.launch {
             preferencesRepository.getBuiltinEmulatorSettings().collect {
                 touchSettingsState = it
-                if (::retroView.isInitialized && retroView.surroundColor != it.backgroundColor) {
-                    retroView.surroundColor = it.backgroundColor
-                }
+                applySurroundColor(it.backgroundColor)
                 gyroAim.configure(it.gyroAimInvertX, it.gyroAimInvertY, it.gyroAimSensitivity)
                 if (it.touchControlsLockOrientation != lastLockOrientation) {
                     lastLockOrientation = it.touchControlsLockOrientation
@@ -1639,6 +1637,7 @@ open class LibretroActivity : ComponentActivity() {
         setContentView(container)
         this.splitColumn = splitColumn
         this.splitRow = splitRow
+        splitRow.setBackgroundColor(touchSettingsState.backgroundColor)
         applyPortraitSplit(splitColumn)
         applySidePanelSplit(splitRow)
 
@@ -1651,6 +1650,13 @@ open class LibretroActivity : ComponentActivity() {
                 videoSettings.applyRotation()
             }
         }
+    }
+
+    private fun applySurroundColor(argb: Int) {
+        if (::retroView.isInitialized && retroView.surroundColor != argb) {
+            retroView.surroundColor = argb
+        }
+        splitRow?.setBackgroundColor(argb)
     }
 
     private fun applyPortraitSplit(column: android.widget.LinearLayout) {
