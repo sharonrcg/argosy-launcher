@@ -188,7 +188,7 @@ class GLRetroView(
         }
     }
 
-    var backgroundColor: Int by Delegates.observable(0xFF000000.toInt()) { _, _, value ->
+    var surroundColor: Int by Delegates.observable(0xFF000000.toInt()) { _, _, value ->
         queueEvent { LibretroDroid.setBackgroundColor(value) }
     }
 
