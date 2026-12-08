@@ -887,7 +887,7 @@ data class BuiltinEmulatorSettings(
         get() = com.nendo.argosy.core.emulator.AudioLatencySteps.tokenFor(audioLatencyMs)
 
     val fastForwardSpeedDisplay: String
-        get() = "${fastForwardSpeed}x"
+        get() = com.nendo.argosy.core.emulator.FastForwardSpeeds.tokenFor(fastForwardSpeed)
 
     val rewindSpeedDisplay: String
         get() = "${rewindSpeed}x"

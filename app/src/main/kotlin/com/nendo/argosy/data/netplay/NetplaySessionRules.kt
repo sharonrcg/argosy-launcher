@@ -37,7 +37,7 @@ class NetplaySessionRules(
         raSessionManager()?.pause()
         savedBlackFrameInsertion = retroView.blackFrameInsertion
         retroView.blackFrameInsertion = false
-        retroView.frameSpeed = 1
+        retroView.frameSpeed = 1f
         onFastForwardRelease?.invoke()
         applied = true
         _isInNetplaySession.value = true

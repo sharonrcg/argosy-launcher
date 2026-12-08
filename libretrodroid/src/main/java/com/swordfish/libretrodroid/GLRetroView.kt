@@ -138,7 +138,7 @@ class GLRetroView(
         queueEvent { LibretroDroid.setAudioLatency(latencyMs) }
     }
 
-    var frameSpeed: Int by Delegates.observable(1) { _, _, value ->
+    var frameSpeed: Float by Delegates.observable(1f) { _, _, value ->
         queueEvent { LibretroDroid.setFrameSpeed(value) }
     }
 

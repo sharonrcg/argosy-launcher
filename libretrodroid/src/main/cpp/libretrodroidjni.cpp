@@ -806,7 +806,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setRumbleE
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setFrameSpeed(
     JNIEnv* env,
     jclass obj,
-    jint speed
+    jfloat speed
 ) {
     LibretroDroid::getInstance().setFrameSpeed(speed);
 }

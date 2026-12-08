@@ -155,7 +155,7 @@ public:
     void handleAchievementUnlocks(const std::function<void(uint32_t)>& handler);
     Achievements& getAchievements() { return achievements; }
 
-    void setFrameSpeed(unsigned int speed);
+    void setFrameSpeed(double speed);
 
     void setRewindEnabled(bool enabled);
     void setRewinding(bool rewinding);
@@ -245,7 +245,8 @@ protected:
     static void callback_retro_set_input_poll();
 
 private:
-    unsigned int frameSpeed = 1;
+    double frameSpeed = 1.0;
+    double frameSpeedRemainder = 0.0;
     bool audioEnabled = true;
     bool pitchPreservationEnabled = false;
     float audioVolume = 1.0f;

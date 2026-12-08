@@ -13,6 +13,7 @@ import com.nendo.argosy.data.preferences.UserPreferencesRepository
 import com.nendo.argosy.libretro.frame.FrameRegistry
 import com.nendo.argosy.libretro.shader.ShaderRegistry
 import com.nendo.argosy.core.emulator.AudioLatencySteps
+import com.nendo.argosy.core.emulator.FastForwardSpeeds
 import com.nendo.argosy.core.emulator.LibretroSettingDef
 import com.swordfish.libretrodroid.GLRetroView
 import com.swordfish.libretrodroid.ShaderConfig
@@ -466,8 +467,7 @@ class VideoSettingsManager(
                 fastForwardEnabled = value.toBooleanStrictOrNull() ?: true
             }
             LibretroSettingDef.FastForwardSpeed -> {
-                val speed = value.removeSuffix("x").toIntOrNull() ?: 4
-                fastForwardSpeed = speed
+                fastForwardSpeed = FastForwardSpeeds.speedFor(value) ?: FastForwardSpeeds.DEFAULT
             }
             LibretroSettingDef.RewindEnabled -> {
                 val enabled = value.toBooleanStrictOrNull() ?: false
@@ -574,7 +574,7 @@ class VideoSettingsManager(
                     current.copy(frame = if (value == "None") FrameRegistry.NO_FRAME_ID else currentFrame)
                 LibretroSettingDef.BlackFrameInsertion -> current.copy(blackFrameInsertion = value.toBooleanStrictOrNull())
                 LibretroSettingDef.FastForwardEnabled -> current.copy(fastForwardEnabled = value.toBooleanStrictOrNull())
-                LibretroSettingDef.FastForwardSpeed -> current.copy(fastForwardSpeed = value.removeSuffix("x").toIntOrNull())
+                LibretroSettingDef.FastForwardSpeed -> current.copy(fastForwardSpeed = FastForwardSpeeds.speedFor(value))
                 LibretroSettingDef.RewindEnabled -> current.copy(rewindEnabled = value.toBooleanStrictOrNull())
                 LibretroSettingDef.SkipDuplicateFrames -> current.copy(skipDuplicateFrames = value.toBooleanStrictOrNull())
                 LibretroSettingDef.LowLatencyAudio -> current.copy(lowLatencyAudio = value.toBooleanStrictOrNull())

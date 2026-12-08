@@ -506,7 +506,8 @@ void LibretroDroid::create(
     immersiveModeEnabled = GLESVersion >= 3 && immersiveModeConfig.has_value();
     this->immersiveModeConfig = immersiveModeConfig.value_or(ImmersiveMode::Config{});
     audioEnabled = true;
-    frameSpeed = 1;
+    frameSpeed = 1.0;
+    frameSpeedRemainder = 0.0;
 
     core = std::make_unique<Core>(soFilePath);
 
@@ -767,8 +768,10 @@ void LibretroDroid::step() {
         audioEnabled = hadAudio;
     } else {
         unsigned frames;
-        if (frameSpeed > 1) {
-            frames = frameSpeed;
+        if (frameSpeed > 1.0) {
+            frameSpeedRemainder += frameSpeed;
+            frames = static_cast<unsigned>(frameSpeedRemainder);
+            frameSpeedRemainder -= frames;
         } else {
             frames = 1;
             if (fpsSync) {
@@ -816,7 +819,7 @@ void LibretroDroid::step() {
         video->renderFrame();
     }
 
-    if (fpsSync && frameSpeed <= 1) {
+    if (fpsSync && frameSpeed <= 1.0) {
         fpsSync->wait();
     }
 
@@ -1062,10 +1065,11 @@ bool LibretroDroid::isRumbleEnabled() const {
     return rumbleEnabled;
 }
 
-void LibretroDroid::setFrameSpeed(unsigned int speed) {
-    unsigned int oldSpeed = frameSpeed;
+void LibretroDroid::setFrameSpeed(double speed) {
+    double oldSpeed = frameSpeed;
     frameSpeed = speed;
-    if (fpsSync && speed <= 1) {
+    frameSpeedRemainder = 0.0;
+    if (fpsSync && speed <= 1.0) {
         fpsSync->reset();
     }
     if (audio && oldSpeed != speed) {

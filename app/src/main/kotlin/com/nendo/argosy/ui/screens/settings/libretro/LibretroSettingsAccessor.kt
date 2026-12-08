@@ -3,6 +3,7 @@ package com.nendo.argosy.ui.screens.settings.libretro
 import androidx.annotation.StringRes
 import com.nendo.argosy.R
 import com.nendo.argosy.core.emulator.AudioLatencySteps
+import com.nendo.argosy.core.emulator.FastForwardSpeeds
 import com.nendo.argosy.core.emulator.LibretroSettingDef
 import com.nendo.argosy.core.input.SoundType
 import com.nendo.argosy.data.local.entity.PlatformLibretroSettingsEntity
@@ -229,7 +230,7 @@ class PlatformLibretroSettingsAccessor(
             LibretroSettingDef.Frame -> ps.frame
             LibretroSettingDef.BlackFrameInsertion -> ps.blackFrameInsertion?.toString()
             LibretroSettingDef.FastForwardEnabled -> ps.fastForwardEnabled?.toString()
-            LibretroSettingDef.FastForwardSpeed -> ps.fastForwardSpeed?.let { "${it}x" }
+            LibretroSettingDef.FastForwardSpeed -> ps.fastForwardSpeed?.let { FastForwardSpeeds.tokenFor(it) }
             LibretroSettingDef.RewindEnabled -> ps.rewindEnabled?.toString()
             LibretroSettingDef.SkipDuplicateFrames -> ps.skipDuplicateFrames?.toString()
             LibretroSettingDef.LowLatencyAudio -> ps.lowLatencyAudio?.toString()

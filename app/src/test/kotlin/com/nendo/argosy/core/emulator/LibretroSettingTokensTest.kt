@@ -52,7 +52,7 @@ class LibretroSettingTokensTest {
 
     @Test
     fun `performance tokens keep the suffixes the pipeline parses`() {
-        assertEquals(listOf("2x", "4x", "8x"), optionsOf(LibretroSettingDef.FastForwardSpeed))
+        assertEquals(listOf("1.5x", "2x", "4x", "8x"), optionsOf(LibretroSettingDef.FastForwardSpeed))
         assertEquals(listOf("1x", "2x", "4x"), optionsOf(LibretroSettingDef.RewindSpeed))
         assertEquals(
             listOf("5s", "15s", "30s", "60s"),
@@ -86,6 +86,23 @@ class LibretroSettingTokensTest {
         val cycle = LibretroSettingDef.AudioVolume.type as LibretroSettingDef.SettingType.Cycle
         assertEquals("200%", cycle.next("0%", -1))
         assertEquals("0%", cycle.next("200%", 1))
+    }
+
+    @Test
+    fun `fast forward speed tokens round-trip through stored values`() {
+        FastForwardSpeeds.VALUES.forEach { speed ->
+            assertEquals(speed, FastForwardSpeeds.speedFor(FastForwardSpeeds.tokenFor(speed)))
+        }
+        assertEquals(FastForwardSpeeds.ONE_AND_A_HALF, FastForwardSpeeds.speedFor("1.5x"))
+        assertEquals(null, FastForwardSpeeds.speedFor("1x"))
+        assertEquals(null, FastForwardSpeeds.speedFor("fast"))
+    }
+
+    @Test
+    fun `fast forward rate maps stored values to multipliers`() {
+        assertEquals(1.5f, FastForwardSpeeds.rate(FastForwardSpeeds.ONE_AND_A_HALF), 0f)
+        assertEquals(2f, FastForwardSpeeds.rate(2), 0f)
+        assertEquals(8f, FastForwardSpeeds.rate(8), 0f)
     }
 
     @Test

@@ -304,7 +304,10 @@ class BuiltinEmulatorPreferencesRepository @Inject constructor(
     }
 
     suspend fun setBuiltinFastForwardSpeed(speed: Int) {
-        dataStore.edit { it[Keys.BUILTIN_FAST_FORWARD_SPEED] = speed.coerceIn(2, 8) }
+        dataStore.edit { it[Keys.BUILTIN_FAST_FORWARD_SPEED] = speed.coerceIn(
+            com.nendo.argosy.core.emulator.FastForwardSpeeds.ONE_AND_A_HALF,
+            com.nendo.argosy.core.emulator.FastForwardSpeeds.MAX
+        ) }
     }
 
     suspend fun setBuiltinAudioVolume(volume: Int) {

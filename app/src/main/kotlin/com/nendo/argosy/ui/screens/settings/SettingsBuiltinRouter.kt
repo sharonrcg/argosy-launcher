@@ -18,6 +18,7 @@ import com.nendo.argosy.core.notification.NotificationText
 import com.nendo.argosy.core.notification.NotificationType
 import com.nendo.argosy.core.notification.showError
 import com.nendo.argosy.core.emulator.AudioLatencySteps
+import com.nendo.argosy.core.emulator.FastForwardSpeeds
 import com.nendo.argosy.core.emulator.LibretroSettingDef
 import com.nendo.argosy.R
 import com.nendo.argosy.ui.screens.settings.sections.BuiltinEmulatorItem
@@ -652,9 +653,9 @@ internal fun routeCycleBuiltinPortraitPosition(vm: SettingsViewModel, direction:
 }
 
 internal fun routeCycleBuiltinFastForwardSpeed(vm: SettingsViewModel, direction: Int) {
-    val options = listOf(2, 4, 8)
+    val options = FastForwardSpeeds.VALUES
     val currentDisplay = vm._uiState.value.builtinVideo.fastForwardSpeed
-    val current = currentDisplay.removeSuffix("x").toIntOrNull() ?: 4
+    val current = FastForwardSpeeds.speedFor(currentDisplay) ?: FastForwardSpeeds.DEFAULT
     val currentIndex = options.indexOf(current).coerceAtLeast(0)
     val nextIndex = (currentIndex + direction + options.size) % options.size
     routeSetBuiltinFastForwardSpeed(vm, options[nextIndex])
@@ -689,7 +690,7 @@ internal fun routeCycleBuiltinOverscanCrop(vm: SettingsViewModel, direction: Int
 }
 
 private fun routeSetBuiltinFastForwardSpeed(vm: SettingsViewModel, speed: Int) {
-    vm._uiState.update { it.copy(builtinVideo = it.builtinVideo.copy(fastForwardSpeed = "${speed}x")) }
+    vm._uiState.update { it.copy(builtinVideo = it.builtinVideo.copy(fastForwardSpeed = FastForwardSpeeds.tokenFor(speed))) }
     vm.viewModelScope.launch {
         vm.libretroSettingsRepo.setBuiltinFastForwardSpeed(speed)
     }
@@ -894,7 +895,7 @@ private fun routeParseOverscanValue(value: String?): Int? {
 
 private fun routeParseFastForwardValue(value: String?): Int? {
     if (value == null) return null
-    return value.removeSuffix("x").toIntOrNull()
+    return FastForwardSpeeds.speedFor(value)
 }
 
 internal fun routeDownloadCoreWithNotification(vm: SettingsViewModel, coreId: String) {

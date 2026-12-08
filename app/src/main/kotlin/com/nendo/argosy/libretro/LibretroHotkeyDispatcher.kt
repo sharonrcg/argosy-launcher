@@ -2,6 +2,7 @@ package com.nendo.argosy.libretro
 
 import android.graphics.Bitmap
 import com.nendo.argosy.R
+import com.nendo.argosy.core.emulator.FastForwardSpeeds
 import com.nendo.argosy.core.notification.NotificationText
 import com.nendo.argosy.data.local.entity.CoreInputMode
 import com.nendo.argosy.data.local.entity.FastForwardMode
@@ -105,7 +106,7 @@ class LibretroHotkeyDispatcher(
         val holdMode = videoSettings.fastForwardMode == FastForwardMode.HOLD
         if (holdMode && !hotkeyManager.isHotkeyActive(HotkeyAction.FAST_FORWARD) && isFastForwarding) {
             isFastForwarding = false
-            getRetroView().frameSpeed = 1
+            getRetroView().frameSpeed = 1f
         }
         if (!hotkeyManager.isHotkeyActive(HotkeyAction.REWIND) && isRewinding) {
             isRewinding = false
@@ -126,7 +127,7 @@ class LibretroHotkeyDispatcher(
     fun releaseFastForward() {
         if (isFastForwarding) {
             isFastForwarding = false
-            getRetroView().frameSpeed = 1
+            getRetroView().frameSpeed = 1f
         }
     }
 
@@ -150,10 +151,10 @@ class LibretroHotkeyDispatcher(
         val rv = getRetroView()
         if (toggleMode && isFastForwarding) {
             isFastForwarding = false
-            rv.frameSpeed = 1
+            rv.frameSpeed = 1f
         } else if (!isFastForwarding) {
             isFastForwarding = true
-            rv.frameSpeed = videoSettings.fastForwardSpeed
+            rv.frameSpeed = FastForwardSpeeds.rate(videoSettings.fastForwardSpeed)
         }
     }
 
@@ -163,7 +164,7 @@ class LibretroHotkeyDispatcher(
         val rv = getRetroView()
         isRewinding = true
         rv.isRewinding = true
-        rv.frameSpeed = 1
+        rv.frameSpeed = 1f
     }
 
     private fun handleResetRequest() {

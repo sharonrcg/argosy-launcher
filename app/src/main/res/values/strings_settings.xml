@@ -5317,6 +5317,7 @@
     <string name="settings_libretro_def_frame_option_none">None</string>
 
     <!-- Fast forward speed cycle labels. Multiplier notation, not translated. -->
+    <string name="settings_libretro_def_fast_forward_speed_option_1_5x" translatable="false">1.5x</string>
     <string name="settings_libretro_def_fast_forward_speed_option_2x" translatable="false">2x</string>
     <string name="settings_libretro_def_fast_forward_speed_option_4x" translatable="false">4x</string>
     <string name="settings_libretro_def_fast_forward_speed_option_8x" translatable="false">8x</string>

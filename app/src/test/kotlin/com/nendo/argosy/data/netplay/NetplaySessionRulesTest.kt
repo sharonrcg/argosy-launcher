@@ -49,7 +49,7 @@ class NetplaySessionRulesTest {
         coVerify(exactly = 1) { cheat.disableAllAndCycleForNetplay() }
         verify(exactly = 1) { ra.pause() }
         verify { view.blackFrameInsertion = false }
-        verify { view.frameSpeed = 1 }
+        verify { view.frameSpeed = 1f }
         assertTrue(rules.isInNetplaySession.value)
     }
 

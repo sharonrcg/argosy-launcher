@@ -168,8 +168,9 @@ sealed class LibretroSettingDef(
         section = "performance",
         title = R.string.settings_libretro_def_fast_forward_speed_title,
         type = SettingType.Cycle(
-            options = listOf("2x", "4x", "8x"),
+            options = FastForwardSpeeds.TOKENS,
             labels = listOf(
+                R.string.settings_libretro_def_fast_forward_speed_option_1_5x,
                 R.string.settings_libretro_def_fast_forward_speed_option_2x,
                 R.string.settings_libretro_def_fast_forward_speed_option_4x,
                 R.string.settings_libretro_def_fast_forward_speed_option_8x
@@ -382,6 +383,32 @@ sealed class LibretroSettingDef(
  * frame-based buffer sizing; any other value is one of [MIN_MS]..[MAX_MS] in [STEP_MS] steps.
  * [TOKENS] are the stored-value strings of [LibretroSettingDef.AudioLatency], never copy.
  */
+/**
+ * Stored fast-forward speed values. Whole speeds are stored as themselves; 1.5x is stored as
+ * [ONE_AND_A_HALF]. [rate] converts a stored value to the multiplier the emulator runs at.
+ */
+object FastForwardSpeeds {
+    const val ONE_AND_A_HALF = 1
+    const val DEFAULT = 4
+    const val MAX = 8
+    private const val SUFFIX = "x"
+    private const val ONE_AND_A_HALF_TOKEN = "1.5x"
+
+    val VALUES: List<Int> = listOf(ONE_AND_A_HALF, 2, 4, MAX)
+
+    val TOKENS: List<String> = VALUES.map { tokenFor(it) }
+
+    fun tokenFor(speed: Int): String =
+        if (speed == ONE_AND_A_HALF) ONE_AND_A_HALF_TOKEN else "$speed$SUFFIX"
+
+    fun speedFor(token: String): Int? = when (token) {
+        ONE_AND_A_HALF_TOKEN -> ONE_AND_A_HALF
+        else -> token.removeSuffix(SUFFIX).toIntOrNull()?.takeIf { it in 2..MAX }
+    }
+
+    fun rate(speed: Int): Float = if (speed == ONE_AND_A_HALF) 1.5f else speed.toFloat()
+}
+
 object AudioLatencySteps {
     const val AUTO_MS = 0
     const val MIN_MS = 32
